@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anshu Kumar — Data Scientist Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161d;
+    --surface2: #1a1e28;
+    --border: #252a38;
+    --accent1: #4fffb0;   /* mint green */
+    --accent2: #7b8cff;   /* periwinkle */
+    --accent3: #ff8f6b;   /* coral */
+    --accent4: #ffd166;   /* amber */
+    --text: #e8eaf0;
+    --muted: #6b7394;
+    --dimmed: #3d4460;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(13,15,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent1);
+    letter-spacing: 0.08em;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(79,255,176,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,255,176,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,255,176,0.06) 0%, transparent 70%);
+    top: 50%; left: 60%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 780px; position: relative; z-index: 1; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent1);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    padding: 6px 14px;
+    border: 1px solid rgba(79,255,176,0.2);
+    border-radius: 100px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent1);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(48px, 7vw, 84px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent1);
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    background: var(--surface);
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent1);
+    color: #0d0f14;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .hero-cta:hover { background: #6bffc2; transform: translateY(-1px); }
+  .hero-cta svg { width: 16px; height: 16px; }
+
+  /* ─── SECTION LAYOUT ─── */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 540px;
+    margin-bottom: 64px;
+    font-weight: 300;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--surface); }
+
+  .project-grid { display: flex; flex-direction: column; gap: 2px; }
+
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .project-card:hover { border-color: var(--dimmed); transform: translateY(-2px); }
+
+  .project-header {
+    padding: 40px 48px 32px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: start;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .project-header:hover .expand-icon { color: var(--text); }
+
+  .project-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--dimmed);
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .project-title-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .project-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .project-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  .tag-clari5 { background: rgba(79,255,176,0.1); color: var(--accent1); border: 1px solid rgba(79,255,176,0.2); }
+  .tag-laundry { background: rgba(123,140,255,0.1); color: var(--accent2); border: 1px solid rgba(123,140,255,0.2); }
+
+  .project-summary {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 12px;
+    max-width: 620px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .expand-icon {
+    color: var(--muted);
+    transition: color 0.2s, transform 0.3s;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .project-card.open .expand-icon { transform: rotate(45deg); color: var(--accent1); }
+
+  .project-body {
+    display: none;
+    padding: 40px 48px;
+    animation: fadeIn 0.3s ease;
+  }
+  .project-card.open .project-body { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .body-col h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dimmed);
+    margin-bottom: 16px;
+  }
+
+  .detail-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .detail-list li {
+    display: flex; gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .detail-list li::before {
+    content: '→';
+    color: var(--accent1);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .metric-grid { display: flex; flex-direction: column; gap: 12px; }
+  .metric {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .metric-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .tech-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    letter-spacing: 0.04em;
+  }
+
+  .outcome-block {
+    background: linear-gradient(135deg, rgba(79,255,176,0.04), rgba(123,140,255,0.04));
+    border: 1px solid rgba(79,255,176,0.12);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 16px;
+  }
+  .outcome-block p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .outcome-block strong { color: var(--accent1); font-weight: 500; }
+
+  /* ─── FULL-WIDTH PROJECT DIVIDER ─── */
+  .project-divider { height: 1px; background: var(--border); margin: 0; }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--bg); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; }
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    transition: border-color 0.25s;
+  }
+  .skill-card:hover { border-color: var(--dimmed); }
+  .skill-icon { font-size: 24px; margin-bottom: 14px; }
+  .skill-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--dimmed);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .skill-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .skill-items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-item {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-weight: 300;
+  }
+
+  /* ─── TIMELINE ─── */
+  #experience { background: var(--surface); }
+  .timeline { display: flex; flex-direction: column; gap: 0; max-width: 800px; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1px 1fr;
+    gap: 0 32px;
+    padding-bottom: 48px;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 4px;
+    text-align: right;
+    line-height: 1.5;
+  }
+  .timeline-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .timeline-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    border: 2px solid var(--accent1);
+    background: var(--bg);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .timeline-connector {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin-top: 6px;
+  }
+  .timeline-item:last-child .timeline-connector { display: none; }
+  .timeline-content { padding-bottom: 0; }
+  .timeline-role {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .timeline-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+  .timeline-desc {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--bg);
+    text-align: center;
+    padding: 100px 48px 120px;
+  }
+  #contact .section-title { max-width: 600px; margin: 0 auto 16px; }
+  #contact .section-sub { margin: 0 auto 48px; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .contact-btn.primary {
+    background: var(--accent1);
+    color: #0d0f14;
+  }
+  .contact-btn.primary:hover { background: #6bffc2; transform: translateY(-1px); }
+  .contact-btn.secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .contact-btn.secondary:hover { color: var(--text); border-color: var(--dimmed); transform: translateY(-1px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 24px 48px;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--dimmed);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, .hero { padding: 80px 24px; }
+    .project-header { padding: 28px 24px; grid-template-columns: 1fr auto; }
+    .project-card.open .project-body { grid-template-columns: 1fr; padding: 28px 24px; }
+    .timeline-item { grid-template-columns: 80px 1px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">anshu.kumar</span>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for new opportunities</div>
+    <h1>Building <em>ML systems</em><br/>that fight financial crime.</h1>
+    <p class="hero-desc">
+      Data Scientist with 5+ years shipping production-grade machine learning for banks,
+      logistics, and enterprise clients. Currently at Clari5 (Perfios), developing models
+      that protect millions of banking customers from fraud and money laundering.
+    </p>
+    <div class="hero-pills">
+      <span class="pill">Fraud Detection</span>
+      <span class="pill">Mule Account Detection</span>
+      <span class="pill">AML</span>
+      <span class="pill">Time-Series Forecasting</span>
+      <span class="pill">Generative AI</span>
+      <span class="pill">LLMs</span>
+    </div>
+    <a href="#projects" class="hero-cta">
+      View Projects
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 8h10M9 4l4 4-4 4"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// selected work</div>
+  <h2 class="section-title">Four projects.<br/>Real production impact.</h2>
+  <p class="section-sub">All projects deployed to production in constrained banking or enterprise environments. Click any card to expand full details.</p>
+
+  <div class="project-grid">
+
+    <!-- PROJECT 1: MULE DETECTION -->
+    <div class="project-card" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div>
+          <div class="project-number">01 / 04</div>
+          <div class="project-title-row">
+            <span class="project-name">Mule Account Detection</span>
+            <span class="project-company tag-clari5">Clari5 · Perfios</span>
+          </div>
+          <p class="project-summary">Supervised ML + anomaly detection system to identify money mule accounts across multiple public and private sector banks, running in both real-time and batch modes.</p>
+        </div>
+        <svg class="expand-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="9"/>
+          <line x1="11" y1="7" x2="11" y2="15"/>
+          <line x1="7" y1="11" x2="15" y2="11"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="body-col">
+          <h4>Problem &amp; Approach</h4>
+          <ul class="detail-list">
+            <li>Banks lose significant capital to mule accounts — low-risk accounts used by fraud networks to receive and quickly forward stolen funds, making them hard to distinguish from normal customers.</li>
+            <li>Built a two-stage detection pipeline: a <strong style="color:var(--text)">Gradient Boosting classifier</strong> for supervised detection using labelled historical cases, and <strong style="color:var(--text)">Isolation Forest</strong> to surface previously unseen funding anomalies.</li>
+            <li>Feature engineering focused on transaction velocity, dormancy patterns, sudden activation after inactivity, account network relationships, and ratio of inbound-to-outbound flows.</li>
+            <li>Deployed in dual mode: <strong style="color:var(--text)">real-time scoring</strong> for high-risk triggers and <strong style="color:var(--text)">batch processing</strong> for portfolio-level sweeps — accommodating different bank operational workflows.</li>
+          </ul>
+          <div class="outcome-block" style="margin-top:24px;">
+            <p>Core optimization focus: <strong>reducing false positives</strong> — because every false alert means a real customer's account gets frozen. Threshold tuning and calibration were prioritized alongside recall.</p>
+          </div>
+        </div>
+        <div class="body-col">
+          <h4>Impact &amp; Stack</h4>
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent1)">Dual-Mode</div>
+              <div class="metric-label">Real-time + batch scoring pipelines</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent1)">Multi-Bank</div>
+              <div class="metric-label">Deployed across public &amp; private sector banking clients</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent1)">↓ FP Rate</div>
+              <div class="metric-label">False positive reduction as primary optimization target</div>
+            </div>
+          </div>
+          <h4 style="margin-top:28px;">Tech Stack</h4>
+          <div class="tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">GradientBoostingClassifier</span>
+            <span class="tech-tag">Isolation Forest</span>
+            <span class="tech-tag">Scikit-learn</span>
+            <span class="tech-tag">SHAP</span>
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">On-premise deployment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-divider"></div>
+
+    <!-- PROJECT 2: FRAUD / AML -->
+    <div class="project-card" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div>
+          <div class="project-number">02 / 04</div>
+          <div class="project-title-row">
+            <span class="project-name">Transaction Fraud &amp; AML Detection</span>
+            <span class="project-company tag-clari5">Clari5 · Perfios</span>
+          </div>
+          <p class="project-summary">Transaction-level and account-level ML models for Anti-Money Laundering and fraud detection, applied to banking clients in regulated environments requiring explainable outputs.</p>
+        </div>
+        <svg class="expand-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="9"/>
+          <line x1="11" y1="7" x2="11" y2="15"/>
+          <line x1="7" y1="11" x2="15" y2="11"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="body-col">
+          <h4>Problem &amp; Approach</h4>
+          <ul class="detail-list">
+            <li>AML requires detecting two distinct signal types: unusual individual <strong style="color:var(--text)">transactions</strong> (layering, smurfing, rapid movement of funds) and suspicious <strong style="color:var(--text)">account-level behaviour</strong> (structuring, rapid account takeover patterns).</li>
+            <li>Built parallel detection tracks — transaction-level models scoring individual events, and account-level models tracking cumulative behavioural drift over time windows.</li>
+            <li>Applied Gradient Boosting and Isolation Forest (same core stack as mule detection) with domain-specific feature sets tuned for AML typologies recognized by FATF guidelines.</li>
+            <li>Model outputs designed for <strong style="color:var(--text)">regulatory explainability</strong>: SHAP values and feature importance surfaced to compliance teams to support SAR (Suspicious Activity Report) filings.</li>
+          </ul>
+          <div class="outcome-block" style="margin-top:24px;">
+            <p>Worked within <strong>air-gapped bank server environments</strong> — no cloud, no internet, limited compute. Pipelines optimized for memory efficiency and reproducibility under these constraints.</p>
+          </div>
+        </div>
+        <div class="body-col">
+          <h4>Impact &amp; Stack</h4>
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent3)">2 Tracks</div>
+              <div class="metric-label">Transaction-level + account-level models running in parallel</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent3)">Explainable</div>
+              <div class="metric-label">SHAP-powered outputs for compliance and audit teams</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent3)">Regulated</div>
+              <div class="metric-label">Outputs aligned to SAR filing requirements</div>
+            </div>
+          </div>
+          <h4 style="margin-top:28px;">Tech Stack</h4>
+          <div class="tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Gradient Boosting</span>
+            <span class="tech-tag">Isolation Forest</span>
+            <span class="tech-tag">SHAP</span>
+            <span class="tech-tag">Pandas</span>
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">LightGBM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-divider"></div>
+
+    <!-- PROJECT 3: ORDER FORECASTING -->
+    <div class="project-card" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div>
+          <div class="project-number">03 / 04</div>
+          <div class="project-title-row">
+            <span class="project-name">Multi-Region Order Demand Forecasting</span>
+            <span class="project-company tag-laundry">Laundryheap</span>
+          </div>
+          <p class="project-summary">Prophet-based time-series forecasting system for 15–30 day order volume predictions, rolled out across UK and UAE — lifting driver van utilisation from ~60% to 90%+.</p>
+        </div>
+        <svg class="expand-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="9"/>
+          <line x1="11" y1="7" x2="11" y2="15"/>
+          <line x1="7" y1="11" x2="15" y2="11"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="body-col">
+          <h4>Problem &amp; Approach</h4>
+          <ul class="detail-list">
+            <li>Laundryheap drivers have mixed fleet capacity — some with hatchbacks (fewer orders per run), some with sedans (more). Allocating the right driver to the right volume on the right day was costing significant dead capacity.</li>
+            <li>Evaluated SARIMA, LSTM, XGBoost with lag features, and Prophet. <strong style="color:var(--text)">Prophet won</strong> due to the dataset's complex multi-seasonality: daily cycles, weekly patterns, and regional seasonal spikes all overlapping.</li>
+            <li>Piloted with <strong style="color:var(--text)">London first</strong> — the highest-volume, most complex market — to validate before expanding. Once proven, rolled out to all UK cities and UAE.</li>
+            <li>Forecasts fed directly into driver scheduling logic, enabling ops team to match vehicle capacity to predicted order density by zone and day.</li>
+          </ul>
+          <div class="outcome-block" style="margin-top:24px;">
+            <p>The key insight: capacity utilisation isn't just about total orders — it's about <strong>matching order density to vehicle type</strong>. The model had to predict by region, not just globally.</p>
+          </div>
+        </div>
+        <div class="body-col">
+          <h4>Impact &amp; Stack</h4>
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent2)">60% → 90%+</div>
+              <div class="metric-label">Driver van utilisation improvement post-deployment</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent2)">UK + UAE</div>
+              <div class="metric-label">Multi-country rollout after successful London pilot</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent2)">15–30 Day</div>
+              <div class="metric-label">Forecast horizon enabling proactive scheduling</div>
+            </div>
+          </div>
+          <h4 style="margin-top:28px;">Tech Stack</h4>
+          <div class="tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Prophet</span>
+            <span class="tech-tag">Pandas</span>
+            <span class="tech-tag">NumPy</span>
+            <span class="tech-tag">BigQuery</span>
+            <span class="tech-tag">Looker</span>
+            <span class="tech-tag">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-divider"></div>
+
+    <!-- PROJECT 4: PAYMENT AUTOMATION -->
+    <div class="project-card" onclick="toggleProject(this)">
+      <div class="project-header">
+        <div>
+          <div class="project-number">04 / 04</div>
+          <div class="project-title-row">
+            <span class="project-name">Driver Payment Automation System</span>
+            <span class="project-company tag-laundry">Laundryheap</span>
+          </div>
+          <p class="project-summary">End-to-end Python pipeline + Streamlit app replacing a 2–3 day manual Google Sheets process with automated weekly payouts across multi-country payment structures.</p>
+        </div>
+        <svg class="expand-icon" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="9"/>
+          <line x1="11" y1="7" x2="11" y2="15"/>
+          <line x1="7" y1="11" x2="15" y2="11"/>
+        </svg>
+      </div>
+      <div class="project-body">
+        <div class="body-col">
+          <h4>Problem &amp; Approach</h4>
+          <ul class="detail-list">
+            <li>Every week, the ops team spent 2–3 full working days manually pulling order counts, distances, tips, and bonuses from multiple Google Sheets — one per region — and calculating driver pay against different country-specific compensation structures.</li>
+            <li>Built a <strong style="color:var(--text)">Python + Selenium pipeline</strong> connected to the PostgreSQL database that automatically aggregates task counts, distances, tips, and bonuses per driver per week, then generates and emails individual payout summary invoices to each driver.</li>
+            <li>Payment disbursement required human sign-off by design, so a separate <strong style="color:var(--text)">Streamlit app</strong> was built: once a human verifies the calculations, they select a region and trigger payment to all drivers in that region — one click, full region.</li>
+            <li>Handled heterogeneous pay structures: different base rates, distance bands, tip splits, and bonus thresholds per country, all configured as rules in the database rather than hardcoded.</li>
+          </ul>
+          <div class="outcome-block" style="margin-top:24px;">
+            <p>Result: <strong>2–3 days of manual work reduced to minutes</strong> of human review. The Streamlit app gave ops teams control and auditability without the grunt work.</p>
+          </div>
+        </div>
+        <div class="body-col">
+          <h4>Impact &amp; Stack</h4>
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent4)">3 Days → Minutes</div>
+              <div class="metric-label">Weekly payout processing time reduced dramatically</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent4)">Multi-Country</div>
+              <div class="metric-label">Different pay structures per region handled automatically</div>
+            </div>
+            <div class="metric">
+              <div class="metric-value" style="color:var(--accent4)">Full Audit Trail</div>
+              <div class="metric-label">Human verification step built in before disbursement</div>
+            </div>
+          </div>
+          <h4 style="margin-top:28px;">Tech Stack</h4>
+          <div class="tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Selenium</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Streamlit</span>
+            <span class="tech-tag">Pandas</span>
+            <span class="tech-tag">SMTP / Email</span>
+            <span class="tech-tag">ETL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// capabilities</div>
+  <h2 class="section-title">What I bring.</h2>
+  <p class="section-sub">5+ years across financial crime, logistics, and enterprise ML — with real production constraints.</p>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-category">Core ML</div>
+      <div class="skill-name">Machine Learning</div>
+      <div class="skill-items">
+        <span class="skill-item">Gradient Boosting</span>
+        <span class="skill-item">XGBoost</span>
+        <span class="skill-item">LightGBM</span>
+        <span class="skill-item">Isolation Forest</span>
+        <span class="skill-item">Scikit-learn</span>
+        <span class="skill-item">Anomaly Detection</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <div class="skill-category">Time Series</div>
+      <div class="skill-name">Forecasting</div>
+      <div class="skill-items">
+        <span class="skill-item">Prophet</span>
+        <span class="skill-item">SARIMA</span>
+        <span class="skill-item">LSTM</span>
+        <span class="skill-item">Lag features</span>
+        <span class="skill-item">Multi-seasonality</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-category">Generative AI</div>
+      <div class="skill-name">LLMs &amp; AI Agents</div>
+      <div class="skill-items">
+        <span class="skill-item">LLMs</span>
+        <span class="skill-item">AI Agents</span>
+        <span class="skill-item">Prompt Engineering</span>
+        <span class="skill-item">RAG (exploring)</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏦</div>
+      <div class="skill-category">Domain</div>
+      <div class="skill-name">Financial Crime</div>
+      <div class="skill-items">
+        <span class="skill-item">Mule Detection</span>
+        <span class="skill-item">Fraud Detection</span>
+        <span class="skill-item">AML</span>
+        <span class="skill-item">SAR Explainability</span>
+        <span class="skill-item">Transaction Monitoring</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-category">Engineering</div>
+      <div class="skill-name">Data &amp; Pipelines</div>
+      <div class="skill-items">
+        <span class="skill-item">Python</span>
+        <span class="skill-item">SQL</span>
+        <span class="skill-item">PostgreSQL</span>
+        <span class="skill-item">BigQuery</span>
+        <span class="skill-item">ETL</span>
+        <span class="skill-item">Selenium</span>
+        <span class="skill-item">Streamlit</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-category">Analytics &amp; BI</div>
+      <div class="skill-name">Visualization</div>
+      <div class="skill-items">
+        <span class="skill-item">Tableau</span>
+        <span class="skill-item">Looker</span>
+        <span class="skill-item">LookML</span>
+        <span class="skill-item">A/B Testing</span>
+        <span class="skill-item">SHAP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// career</div>
+  <h2 class="section-title">The journey.</h2>
+  <p class="section-sub">Self-taught data scientist who went from DRDO research intern to building ML systems for banks.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">Jul 2025<br/>Present</div>
+      <div class="timeline-line"><div class="timeline-dot"></div><div class="timeline-connector"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Data Scientist</div>
+        <div class="timeline-company">Clari5 (Perfios Company) · Bengaluru</div>
+        <div class="timeline-desc">Building ML models for mule account detection, fraud, and AML. Working with public and private sector banks in India and internationally. Air-gapped on-premise environments, Generative AI applications.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">May 2023<br/>Jul 2025</div>
+      <div class="timeline-line"><div class="timeline-dot" style="border-color:var(--accent2)"></div><div class="timeline-connector"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Data Analyst</div>
+        <div class="timeline-company">Laundryheap · Bengaluru</div>
+        <div class="timeline-desc">Demand forecasting, driver payment automation, ETL pipelines, and BI dashboards for a UK/UAE logistics operation.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Aug 2021<br/>Feb 2023</div>
+      <div class="timeline-line"><div class="timeline-dot" style="border-color:var(--accent3)"></div><div class="timeline-connector"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Data Scientist / Coordinator</div>
+        <div class="timeline-company">TECH I.S. · Bengaluru</div>
+        <div class="timeline-desc">End-to-end ML solutions, data science curriculum development, and project coordination. First professional data science role after self-directed study.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2019–2021</div>
+      <div class="timeline-line"><div class="timeline-dot" style="border-color:var(--dimmed)"></div><div class="timeline-connector"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Self-Directed Study</div>
+        <div class="timeline-company">Python · ML · Data Science</div>
+        <div class="timeline-desc">Transitioned into data science through Udemy, YouTube, and personal projects while working in parallel. Built the foundation for everything that followed.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Jul 2017<br/>Jan 2018</div>
+      <div class="timeline-line"><div class="timeline-dot" style="border-color:var(--dimmed)"></div><div class="timeline-connector"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-role">Research Intern</div>
+        <div class="timeline-company">DRDO · New Delhi</div>
+        <div class="timeline-desc">Snow avalanche forecasting using acoustic emission sensors. Solid State Physics Laboratory. First exposure to data-driven scientific modelling.</div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2014–2018</div>
+      <div class="timeline-line"><div class="timeline-dot" style="border-color:var(--dimmed)"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-role">B.Tech · Electronics &amp; Communication Engineering</div>
+        <div class="timeline-company">GNDEC Ludhiana · Punjab Technical University</div>
+        <div class="timeline-desc">Foundational engineering degree. Strong grounding in signals, systems, and applied mathematics.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// let's talk</div>
+  <h2 class="section-title">Open to the right opportunity.</h2>
+  <p class="section-sub">Interested in fintech, AI product development, or financial crime ML roles. Based in Bengaluru — open to remote.</p>
+  <div class="contact-links">
+    <a href="mailto:anshu.chaudhary1995@gmail.com" class="contact-btn primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Get in Touch
+    </a>
+    <a href="https://linkedin.com" target="_blank" class="contact-btn secondary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 Anshu Kumar · Data Scientist · Bengaluru, India
+</footer>
+
+<script>
+  function toggleProject(card) {
+    const wasOpen = card.classList.contains('open');
+    document.querySelectorAll('.project-card.open').forEach(c => c.classList.remove('open'));
+    if (!wasOpen) card.classList.add('open');
+  }
+
+  // Staggered fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationDelay = (i * 0.08) + 's';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.project-card, .skill-card, .timeline-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  document.addEventListener('animationend', (e) => {}, { passive: true });
+
+  // Trigger visible class
+  document.head.insertAdjacentHTML('beforeend', `<style>.visible { opacity: 1 !important; transform: none !important; }</style>`);
+</script>
+</body>
+</html>
